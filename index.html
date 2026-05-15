@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学校成绩管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-page" class="page">
+        <div class="login-container">
+            <h1>🎓 学校成绩管理系统</h1>
+            <div class="login-form">
+                <input type="text" id="username" placeholder="用户名" autocomplete="off">
+                <input type="password" id="password" placeholder="密码">
+                <button onclick="login()">登录</button>
+            </div>
+            <div class="login-hint">
+                <p>测试账号：</p>
+                <p>管理员：admin / admin123</p>
+                <p>教师：teacher1 / teacher123</p>
+                <p>学生：student1 / student123</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-page" class="page hidden">
+        <div class="sidebar">
+            <div class="user-info">
+                <span id="user-name"></span>
+                <span id="user-role"></span>
+            </div>
+            <nav id="nav-menu"></nav>
+            <button class="logout-btn" onclick="logout()">退出登录</button>
+        </div>
+        <div class="main-content">
+            <div id="content-area"></div>
+        </div>
+    </div>
+
+    <div id="print-modal" class="modal hidden">
+        <div class="modal-content print-content">
+            <div class="print-header">
+                <h2>学生成绩单</h2>
+            </div>
+            <div id="print-body"></div>
+            <div class="print-footer">
+                <p>打印时间：<span id="print-date"></span></p>
+            </div>
+        </div>
+        <div class="print-buttons">
+            <button onclick="doPrint()">打印PDF</button>
+            <button onclick="closePrint()">关闭</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
